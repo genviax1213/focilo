@@ -11,6 +11,8 @@ Current repo reality:
 - desktop shell exists under `tauri-app/`
 - frontend exists under `tauri-app/frontend/`
 - native runtime and embedded API exist under `tauri-app/src-tauri/`
+- mobile shell exists under `flutter_app/`
+- mobile persistence uses SQLite through Drift on device
 - local persistence is SQLite under app-local data
 - current UI is a three-lane task board with KPI header, floating add-task panel, daily recap, and Pomodoro/alarm section
 - current Rust API serves:
@@ -47,13 +49,14 @@ Observed implementation gaps from audit:
 - modal and destructive-action UX hardening
 - security hardening for desktop runtime exposure
 - documentation, testing, and verification baseline
+- mobile local persistence and mobile workflow validation
 
 ### Out of scope for current baseline
 
 - external Laravel/MySQL backend
 - multi-user hosted sync service
 - remote collaboration backend
-- mobile app
+- backend sync for the mobile app
 - speculative feature expansion beyond task board, timer, and local desktop runtime
 
 ## 3) Build Goals

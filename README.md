@@ -1,18 +1,20 @@
 # Focilo
 
-`focilo` is a local-first desktop productivity app built with Tauri, Rust, React, and SQLite. The current repository contains a single desktop target under `tauri-app/` with an embedded local API and local persistence in the app data directory.
+`focilo` is a local-first productivity app built with Tauri, Rust, React, SQLite, and Flutter. The repository contains the original desktop target under `tauri-app/` and a mobile target under `flutter_app/`.
 
 ## Stack
 
 - Desktop shell: Tauri v2
+- Mobile shell: Flutter/Dart
 - Runtime: Rust
 - Frontend: React 19 + TypeScript + Vite 7
-- Local storage: SQLite via `rusqlite`
-- Package targets: Windows (`nsis`) and Debian-family Linux (`deb`)
+- Local storage: SQLite via `rusqlite` on desktop and Drift on mobile
+- Package targets: Windows (`nsis`), Debian-family Linux (`deb`), Android, and iOS
 
 ## Repository Structure
 
 - `tauri-app/`: active desktop application
+- `flutter_app/`: mobile Flutter/Dart application
 - `assets/`: project assets and icons
 - `docs/`: repository governance and continuity docs
 - `project.spec.yaml`: project execution contract
@@ -30,6 +32,12 @@
   - `PATCH /api/v1/tasks/{id}`
   - `DELETE /api/v1/tasks/{id}`
 
+## Mobile Target
+
+- The new mobile-first rewrite lives under `flutter_app/`.
+- It is a Flutter/Dart app with Material 3 UI, a task board, and a focus timer.
+- The mobile app now uses local SQLite persistence through Drift so tasks and focus sessions survive app restarts.
+
 ## Local Development
 
 ```bash
@@ -38,11 +46,22 @@ npm install
 npm run dev
 ```
 
+```bash
+cd /mnt/rll/projects/focilo/flutter_app
+flutter pub get
+flutter run
+```
+
 ## Build
 
 ```bash
 cd /mnt/rll/projects/focilo/tauri-app
 npm run build
+```
+
+```bash
+cd /mnt/rll/projects/focilo/flutter_app
+flutter build apk
 ```
 
 Build artifacts are written under `tauri-app/src-tauri/target/release/bundle/`.
@@ -66,10 +85,8 @@ cargo test
 
 ## Current Known Gaps
 
-- focus-session minutes are not yet persisted from the timer UI
-- completed tasks do not yet transition into the `Shipped` list automatically
-- the task composer still needs full modal-grade behavior
-- destructive deletion still needs confirmation or undo
+- the desktop baseline in `tauri-app/` still carries the original runtime/security work that the build spec tracks
+- the Flutter mobile app still needs full verification on device and emulator targets
 - automated CI is not yet present in this checkout
 
 ## Governance Docs

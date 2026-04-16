@@ -1,3 +1,30 @@
+project:
+  name: focilo
+  repo_path: /mnt/rll/projects/focilo
+authority:
+  primary:
+    - AGENTS.md
+    - project.spec.yaml
+    - BUILD_SPEC.md
+    - README.md
+objective: Convert the existing Focilo repository into a mobile Flutter/Dart app while preserving the desktop prototype.
+inputs:
+  - AGENTS.md
+  - BUILD_SPEC.md
+  - README.md
+  - flutter_app/
+prompt_chain:
+  - /home/morpheus1213/.codex/CLAUDE.md
+  - /mnt/rll/projects/001c-ai-docs-and-study/master_prompt.md
+  - /mnt/rll/projects/001c-ai-docs-and-study/MASTER_PROMPT_PROJECT_BOOTSTRAP_GUIDE.md
+verification:
+  required:
+    - flutter pub get
+    - flutter analyze
+    - flutter test
+    - flutter run
+    - platform build smoke
+
 v: 1
 
 sym:
