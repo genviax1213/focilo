@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Focilo icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070D"/>
+      <stop offset="50%" stop-color="#0A1020"/>
+      <stop offset="100%" stop-color="#101933"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#48D6FF"/>
+      <stop offset="52%" stop-color="#B8F558"/>
+      <stop offset="100%" stop-color="#FF69D2"/>
+    </linearGradient>
+    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="none" stroke="#2D3F64" stroke-width="10"/>
+
+  <circle cx="132" cy="132" r="78" fill="#48D6FF" opacity="0.14"/>
+  <circle cx="382" cy="122" r="64" fill="#FF69D2" opacity="0.14"/>
+  <circle cx="254" cy="412" r="86" fill="#B8F558" opacity="0.12"/>
+
+  <g filter="url(#glow)">
+    <path d="M142 192h228" stroke="url(#accent)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M142 256h150" stroke="url(#accent)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M142 320h98" stroke="url(#accent)" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="330" cy="256" r="58" fill="none" stroke="url(#accent)" stroke-width="14"/>
+    <path d="M330 226v60M300 256h60" stroke="url(#accent)" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <text x="256" y="448" text-anchor="middle" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="32" font-weight="700" fill="#B8F558">F</text>
+</svg>

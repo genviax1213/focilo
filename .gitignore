@@ -1,0 +1,38 @@
+# Local environment files and secret configs
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.secret
+*.secrets
+*.credential
+*.credentials
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.p8
+id_rsa
+id_rsa.pub
+
+# Local logs and dumps
+logs/
+*.log
+*.log.*
+*.stackdump
+
+# Common local database files that may contain sensitive data
+*.db
+*.sqlite
+*.sqlite3
+
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

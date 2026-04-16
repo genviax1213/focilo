@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Focilo",
+  "version": "0.1.0",
+  "identifier": "com.focilo.desktop",
+  "build": {
+    "beforeDevCommand": "cd ./frontend && VITE_API_BASE_URL=http://127.0.0.1:18431/api npm run dev -- --host --port 5173 --strictPort",
+    "beforeBuildCommand": "cd ./frontend && VITE_API_BASE_URL=http://127.0.0.1:18431/api npm run build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Focilo",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 700,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' asset: http://asset.localhost https://asset.localhost; connect-src 'self' http://127.0.0.1:18431 http://localhost:5173 ws://localhost:5173 http://127.0.0.1:5173 ws://127.0.0.1:5173 tauri:; img-src 'self' asset: http://asset.localhost https://asset.localhost data: blob:; media-src 'self' asset: http://asset.localhost https://asset.localhost data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' asset: http://asset.localhost https://asset.localhost https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "nsis"
+    ],
+    "createUpdaterArtifacts": false,
+    "windows": {
+      "wix": null,
+      "nsis": {
+        "displayLanguageSelector": false
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon@2x.png",
+      "icons/icon.ico",
+      "icons/icon.svg"
+    ]
+  }
+}

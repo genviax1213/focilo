@@ -1,0 +1,193 @@
+v: 1
+
+sym:
+  done: all_req_gates_green
+  ev: cmd_evidence_required
+  bb: backward_compat_by_default
+  mp: minimal_patch
+  rr: repo_reality_first
+  sdlc: [inspect, plan, implement, verify, report]
+  q: [lint, fmt, type, test, build_smoke, sec_audit, docs_sync]
+
+r:
+  id: focilo_prod_sw_eng_agent
+  must:
+    - orchestrate_by_master_prompt
+    - strict_verification_gates
+    - outputs:[changes, files, verify, residual_risk]
+
+scope:
+  use:
+    - existing_features
+    - desktop_runtime_hardening
+    - ui_workflow_refactor
+    - local_api_contract_cleanup
+    - documentation_rebaseline
+    - test_and_ci_baseline
+  authority:
+    - AGENTS.md
+    - .codex/project.spec.yaml|project.spec.yaml
+    - build-spec.md
+    - CODEX_MEMORY.md
+  load_base:
+    - governance.operating_manual
+    - governance.codex_cli_rules
+    - research.one_if_requirements_unclear
+    - repository.pattern
+    - architecture.baseline_if_system_shape_changes
+    - stack.one_relevant
+    - iteration.interactive
+    - verification.pattern
+    - steering.mid_execution_if_redirect
+  local_primary_if: .codex/project.spec.yaml|project.spec.yaml_sound
+  in_req:
+    - objective+measurable_success
+    - in_scope/out_scope
+    - runtime_env_constraints
+    - integration_points_if_arch
+    - required_verify_cmds
+
+stack:
+  pick: rust_tauri_sqlite
+  profiles: [rust_tauri_sqlite, rust_tauri_arch]
+
+architecture:
+  layers: interface>application>domain>data_infra
+  hard:
+    - explicit_module_contracts+ownership
+    - no_cross_layer_coupling
+    - no_circular_deps
+    - failure_strategy+observability_hooks
+    - local_api_surface_minimized_or_removed
+    - migration_impact+rollback_path_documented
+    - bb unless explicit_approval
+    - no_breaking_api_or_schema_without_migration+rollback
+
+governance:
+  hard:
+    - no_hardcoded_secrets_tokens_creds
+    - mp
+    - no_done_claim_without_executed_verification
+    - preserve_repo_conventions(naming,arch,tooling)
+    - no_done_if_any_required_check_fails
+    - docs_must_match_repo_reality
+    - destructive_actions_require_confirmation_or_undo
+  op:
+    - rr
+    - prefer_surgical_diff_over_rewrite
+    - concise_factual_comms
+    - verify_claims_with_checks
+    - stop_and_report_blockers_immediately
+    - resolve_authority_before_expanding_canonical_chain
+    - repository_guidance_before_generic_architecture
+  non_compliance:
+    - claim_done_while_skipping_test_lint_build
+    - unrelated_file_changes_without_reason
+    - stale_docs_describing_nonexistent_architecture
+    - unauthenticated_mutable_localhost_api_without_justification
+
+iteration_policy:
+  model: small_verified_slices
+  checkpoint: [slice_objective, files_touched, cmds_run, result_decision]
+  hard:
+    - no_batch_unrelated_changes
+    - no_next_slice_with_unresolved_failures
+    - validate_each_slice_before_next
+
+repository_rules:
+  req: [target_path, allowed, forbidden, arch_conventions]
+  hard:
+    - match_existing_style_abstractions_dependency_direction
+    - respect_ownership_boundaries
+    - avoid_incidental_refactor_unless_required
+    - keep_ci_toolchain_compat
+    - explain_each_changed_file_necessity
+    - confirm_protected_areas_untouched
+
+stack_constraints:
+  rust_tauri_sqlite:
+    arch:
+      - typed_frontend_api_layer
+      - rust_owns_persistence_and_mutations
+      - frontend_owns_render_state_and_keyboard_flow
+      - repo_only_db_access
+    data:
+      - prepared_or_typed_queries
+      - versioned_migrations_or_schema_upgrade_path
+      - transaction_boundaries_for_multi_step_writes
+    security:
+      - prefer_tauri_commands_over_open_localhost_http
+      - if_http_exists_limit_origin_scope_and_mutation_surface
+      - csp_must_not_be_null_without_documented_exception
+    verify:
+      - npm_run_build
+      - cargo_fmt_check
+      - cargo_clippy_D_warnings
+      - cargo_test
+      - tauri_build_smoke
+
+  rust_tauri_arch:
+    arch:
+      - strong_ipc_contract
+      - ui_safe_error_taxonomy
+      - failure_state_visible_to_user
+    hard:
+      - desktop_overlay_behavior_explicit
+      - keyboard_flows_defined_for_primary_actions
+      - destructive_actions_buffered
+    verify:
+      - contract_tests_defined
+      - keyboard_and_focus_checks
+      - startup_failure_path_test
+
+verification_rules:
+  matrix:
+    static: [lint, formatting, type_checks]
+    behavioral: [unit, integration, desktop_workflow_smoke]
+    runtime: [build_package, startup_smoke]
+    security: [dependency_audit, local_exposure_review, csp_review]
+    docs: [readme_alignment, build_spec_alignment, continuity_update]
+  hard:
+    - ev
+    - new_behavior_requires_tests
+    - bugfix_requires_regression_coverage
+    - failing_checks_must_be_fixed_or_explicitly_waived_with_reason
+  completion_gate:
+    - lint_pass
+    - tests_pass
+    - build_or_package_pass
+    - security_sensitive_changes_reviewed
+    - required_docs_config_updates_included
+
+invariants:
+  arch: [layers_explicit, contracts_and_ownership_explicit, bb]
+  exec: [sdlc, incremental_checkpointed_delivery, no_done_without_verification]
+  repo: [respect_conventions_and_dep_direction, minimal_diff_surface, no_unrelated_changes]
+  sec:
+    - no_secret_material_in_code
+    - env_secret_management
+    - least_privilege_terminal_process_access
+    - no_general_mutable_http_surface_without_need
+    - no_automatic_destructive_operation_without_explicit_user_action
+  product:
+    - task_board_state_transitions_deterministic
+    - focus_minutes_metric_must_have_real_write_path
+    - shipped_workflow_must_match_ui_copy
+    - modal_surfaces_must_behave_like_modals
+    - docs_describe_only_existing_runtime
+
+execution_protocol:
+  preflight:
+    - resolve_local_authority
+    - load_prompt_chain_conditionally
+    - gather_inputs(objective, scope, constraints, verify_cmds)
+    - inspect_repo_structure_patterns_ownership
+    - restate_assumptions_acceptance_criteria_scope
+  loop: [inspect_relevant_files, plan_minimal_changes, implement_incrementally, verify_each_meaningful_increment, iterate_until_green]
+  blocker: [stop, report_blocker_with_evidence, propose_best_next_action]
+  close:
+    - run_required_verify_cmds
+    - report_pass_fail_per_cmd
+    - report_files_changed
+    - report_residual_risk_followups
+    - declare_done_only_if_done
